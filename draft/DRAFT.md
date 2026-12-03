@@ -32,8 +32,10 @@ Berdasarkan rumusan masalah yang telah diidentifikasi, tujuan penelitian ini ada
 1.4 Batasan Masalah
 
 Batasan masalah yang perlu diperhatikan dalam penelitian ini adalah sebagai berikut:
-1. Dataset yang digunakan adalah MRL Eye Dataset yang berisi citra inframerah mata manusia.
-2. Implementasi dilakukan menggunakan bahasa pemrograman Python dengan framework PyTorch.
+1. Penelitian dibatasi pada klasifikasi kondisi mata terbuka dan tertutup menggunakan citra inframerah dalam MRL Eye Dataset.
+2. Penelitian tidak membandingkan arsitektur model lain, melainkan skema *random image-level train/test split* dan *subject-independent split*.
+3. Analisis perbedaan kinerja dibatasi pada jenis kelamin, penggunaan kacamata, kondisi pencahayaan, dan jenis sensor.
+4. Eksperimen menggunakan model *pretrained* MobileNetV2 pada seluruh skenario dan diimplementasikan dengan Python dengan *framework* PyTorch.
 
 BAB II
 TINJAUAN PUSTAKA
