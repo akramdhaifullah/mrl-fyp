@@ -11,21 +11,21 @@ Sejumlah penelitian telah menerapkan pendekatan deep learning dan model hibrida 
 
 Dixith et al. (2025) memperkenalkan pendekatan hibrida yang menggabungkan CNN khusus dengan Support Vector Machine (SVM), serta model berbasis transfer learning. Pendekatan CNN-SVM memperoleh akurasi validasi sebesar 99,7%, sedangkan model transfer learning mencapai 99,1% [5]. Pada penelitian lainnya, Ersoy et al. (2026) mengusulkan kerangka kerja deteksi kantuk pada pengemudi yang dipersonalisasi dengan membandingkan metode berbasis facial landmarks menggunakan ambang batas EAR dan MAR dengan metode klasifikasi kondisi mata dan perilaku menguap berbasis CNN. Hasil penelitian menunjukkan bahwa model CNN mencapai akurasi sebesar 99,1% untuk deteksi kondisi mata dan 98,8% untuk deteksi menguap [6]. Secara keseluruhan, penelitian-penelitian tersebut menunjukkan efektivitas berbagai pendekatan, termasuk arsitektur CNN, pembelajaran ensembel, dan analisis fitur wajah yang dipersonalisasi dalam mendeteksi kantuk pada pengemudi.
 
-Walaupun demikian, hasil penelitian tersebut diraih menggunakan skema *image-level train/test split* secara acak sehingga citra dari subjek yang sama dapat tersebar di data latih dan data uji. Fenomena ini, yang dikenal sebagai *data leakage*, merupakan salah satu masalah metodologis yang dapat terjadi dalam klasifikasi berbasis CNN. Citra dari subjek yang sama dapat memiliki karakteristik visual serupa, seperti pola iris, morfologi kelopak mata, warna kulit, serta ciri yang dipengaruhi proses akuisisi, misalnya sudut kamera dan pencahayaan. Ciri-ciri tersebut dapat membuat model CNN mengenali ciri spesifik subjek alih-alih mempelajari representasi yang dapat membedakan kondisi mata terbuka dan tertutup pada subjek yang belum pernah ditemui, sehingga dapat mengurangi independensi data uji, membuat estimasi kinerja terlalu optimistis, dan membatasi kemampuan model untuk menggeneralisasi ke subjek baru [7].
+Walaupun demikian, hasil penelitian tersebut diraih menggunakan skema *random image-level split* sehingga citra dari subjek yang sama dapat tersebar di data latih dan data uji. Fenomena ini, yang dikenal sebagai *data leakage*, merupakan salah satu masalah metodologis yang dapat terjadi dalam klasifikasi berbasis CNN. Citra dari subjek yang sama dapat memiliki karakteristik visual serupa, seperti pola iris, morfologi kelopak mata, warna kulit, serta ciri yang dipengaruhi proses akuisisi, misalnya sudut kamera dan pencahayaan. Ciri-ciri tersebut dapat membuat model CNN mengenali ciri spesifik subjek alih-alih mempelajari representasi yang dapat membedakan kondisi mata terbuka dan tertutup pada subjek yang belum pernah ditemui, sehingga dapat mengurangi independensi data uji, membuat estimasi kinerja terlalu optimistis, dan membatasi kemampuan model untuk menggeneralisasi ke subjek baru [7].
 
 Pemisahan data berdasarkan subjek (*subject-independent data splitting*) memastikan seluruh citra dari setiap individu hanya ditempatkan pada satu kelompok data (data latih atau data uji) dan memungkinkan evaluasi kemampuan generalisasi model yang lebih andal.
 
 1.2 Rumusan Masalah
 
 Rumusan masalah penelitian ini meliputi:
-1. Seberapa besar perbedaan akurasi klasifikasi kondisi mata antara skema *random image-level train/test split* dan skema *subject-independent split*?
+1. Seberapa besar perbedaan akurasi klasifikasi kondisi mata antara skema *random image-level split* dan skema *subject-independent split*?
 2. Apakah kinerja klasifikasi berbeda secara sistematis menurut jenis kelamin, penggunaan kacamata, tingkat pantulan cahaya, kondisi pencahayaan, dan jenis sensor setelah *data leakage* dikendalikan?
 3. Apakah strategi mitigasi standar dengan kompleksitas rendah, seperti penyeimbangan distribusi sampel (balanced sampling) dan augmentasi data terarah (targeted augmentation), mampu mengurangi penurunan akurasi pada RQ1 dan kesenjangan kinerja antarkelompok pada RQ2, jika diuji secara terpisah maupun dalam kombinasi?
 
 1.3 Tujuan Penelitian
 
 Berdasarkan rumusan masalah yang telah diidentifikasi, tujuan penelitian ini adalah sebagai berikut:
-1. Membandingkan akurasi klasifikasi kondisi mata antara skema *random image-level train/test split* dan skema *subject-independent split*.
+1. Membandingkan akurasi klasifikasi kondisi mata antara skema *random image-level split* dan skema *subject-independent split*.
 2. Menganalisis perbedaan kinerja klasifikasi menurut jenis kelamin, penggunaan kacamata, tingkat pantulan cahaya, kondisi pencahayaan, dan jenis sensor setelah *data leakage* dikendalikan.
 3. Mengevaluasi kemampuan penyeimbangan distribusi sampel (*balanced sampling*) dan augmentasi data terarah (*targeted augmentation*), secara terpisah maupun kombinasi, dalam mengurangi penurunan akurasi antara kedua skema pembagian data serta kesenjangan kinerja antarkelompok.
 
@@ -33,7 +33,7 @@ Berdasarkan rumusan masalah yang telah diidentifikasi, tujuan penelitian ini ada
 
 Batasan masalah yang perlu diperhatikan dalam penelitian ini adalah sebagai berikut:
 1. Penelitian dibatasi pada klasifikasi kondisi mata terbuka dan tertutup menggunakan citra inframerah dalam MRL Eye Dataset.
-2. Penelitian tidak membandingkan arsitektur model lain, melainkan skema *random image-level train/test split* dan *subject-independent split*.
+2. Penelitian membandingkan kinerja model pada skema *random image-level split* dan *subject-independent split*.
 3. Analisis perbedaan kinerja dibatasi pada jenis kelamin, penggunaan kacamata, kondisi pencahayaan, dan jenis sensor.
 4. Eksperimen menggunakan model *pretrained* MobileNetV2 pada seluruh skenario dan diimplementasikan dengan Python dengan *framework* PyTorch.
 
