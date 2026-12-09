@@ -46,9 +46,27 @@ TINJAUAN PUSTAKA
 
 Berbagai penelitian sebelumnya mengenai klasifikasi kondisi mata manusia pada MRL Eye Dataset telah dilakukan dengan metode yang berbeda-beda. Tabel berikut menjelaskan ringkasan dari penelitian-penelitian tersebut yang digunakan sebagai referensi dalam penelitian ini.
 
-|Penulis|Judul|Dataset|Metode|Hasil|
-|------|-----|------|------|-----|
-| | | | |
+2.2 Convolutional Neural Network (CNN) untuk Citra Mata
+
+2.2.1 Konsep Dasar Arsitektur CNN
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+2.2.2 Transfer Learning
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+2.3 MobileNetV2
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+2.4 MRL Eye Dataset
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+2.5 Pembagian Data dan Kebocoran Antar-Subjek
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 
 BAB III
 METODOLOGI PENELITIAN
@@ -75,6 +93,5 @@ DAFTAR PUSTAKA
 [4]	B.-E. Belle Lim, K. W. Ng, and S. L. Ng, “Drowsiness Detection System Through Eye and Mouth Analysis,” JOIV : International Journal on Informatics Visualization, vol. 7, no. 4, p. 2489, Dec. 2023, doi: 10.62527/joiv.7.4.2288.
 [5]	S. Vidyanathan Dixith, S. Jadhav, Y. Kim, and N. Jayakumar, “Deep Learning-Based Drowsiness Detection System for Driver’s Safety,” IEEE Access, vol. 13, pp. 154080–154102, 2025, doi: 10.1109/ACCESS.2025.3604728.
 [6]	G. Ersoy, M. A. Tatar, E. Tonbul, and S. Kırbız, “Improving Driver Drowsiness Detection via Personalized EAR/MAR Thresholds and CNN-Based Classification,” 2026. [Online]. Available: https://arxiv.org/abs/2604.22479.
-[7]	R. Fusek, “Pupil Localization Using Geodesic Distance,” in Advances in Visual Computing, G. Bebis, R. Boyle, B. Parvin, D. Koracin, M. Turek, S. Ramalingam, K. Xu, S. Lin, B. Alsallakh, J. Yang, E. Cuervo, and J. Ventura, Eds., Cham: Springer International Publishing, 2018, pp. 433–444. doi: 10.1007/978-3-030-03801-4_38.
 [7]	D. J. Rumala, “How You Split Matters: Data Leakage and Subject Characteristics Studies in Longitudinal Brain MRI Analysis,” in Clinical Image-Based Procedures,  Fairness of AI in Medical Imaging, and Ethical and Philosophical Issues in Medical Imaging, S. Wesarg, E. Puyol Antón, J. S. H. Baxter, M. Erdt, K. Drechsler, C. Oyarzun Laura, M. Freiman, Y. Chen, I. Rekik, R. Eagleson, A. Feragen, A. P. King, V. Cheplygina, M. Ganz-Benjaminsen, E. Ferrante, B. Glocker, D. Moyer, and E. Petersen, Eds., Cham: Springer Nature Switzerland, 2023, pp. 235–245.
 [8]	R. Fusek, “Pupil Localization Using Geodesic Distance,” in Advances in Visual Computing, G. Bebis, R. Boyle, B. Parvin, D. Koracin, M. Turek, S. Ramalingam, K. Xu, S. Lin, B. Alsallakh, J. Yang, E. Cuervo, and J. Ventura, Eds., Cham: Springer International Publishing, 2018, pp. 433–444. doi: 10.1007/978-3-030-03801-4_38.
