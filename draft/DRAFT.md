@@ -44,7 +44,7 @@ TINJAUAN PUSTAKA
 
 2.1 Studi Literatur
 
-Berbagai penelitian sebelumnya mengenai klasifikasi kondisi mata manusia pada dataset MRL Eye Dataset telah dilakukan dengan metode yang berbeda-beda. Tabel berikut menjelaskan ringkasan dari penelitian-penelitian tersebut yang digunakan sebagai referensi dalam penelitian ini.
+Berbagai penelitian sebelumnya mengenai klasifikasi kondisi mata manusia pada MRL Eye Dataset telah dilakukan dengan metode yang berbeda-beda. Tabel berikut menjelaskan ringkasan dari penelitian-penelitian tersebut yang digunakan sebagai referensi dalam penelitian ini.
 
 |Penulis|Judul|Dataset|Metode|Hasil|
 |------|-----|------|------|-----|
