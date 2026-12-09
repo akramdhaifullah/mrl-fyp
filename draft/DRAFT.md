@@ -1,3 +1,5 @@
+Analisis Skema Subject-Independent Split Terhadap Kinerja Klasifikasi Kondisi Mata pada MRL Eye Dataset menggunakan Deep Learning
+
 BAB I
 PENDAHULUAN
 
