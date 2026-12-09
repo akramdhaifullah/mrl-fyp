@@ -18,24 +18,24 @@ Pemisahan data berdasarkan subjek (*subject-independent data splitting*) memasti
 1.2 Rumusan Masalah
 
 Rumusan masalah penelitian ini meliputi:
-1. Seberapa besar perbedaan akurasi klasifikasi kondisi mata antara skema *random image-level split* dan skema *subject-independent split*?
-2. Apakah kinerja klasifikasi berbeda secara sistematis menurut jenis kelamin, penggunaan kacamata, tingkat pantulan cahaya, kondisi pencahayaan, dan jenis sensor setelah *data leakage* dikendalikan?
-3. Apakah strategi mitigasi standar dengan kompleksitas rendah, seperti penyeimbangan distribusi sampel (balanced sampling) dan augmentasi data terarah (targeted augmentation), mampu mengurangi penurunan akurasi pada RQ1 dan kesenjangan kinerja antarkelompok pada RQ2, jika diuji secara terpisah maupun dalam kombinasi?
+1. Seberapa tinggi kinerja klasifikasi model MobileNetV2 dalam mengklasifikasikan kondisi mata (terbuka, tertutup) pada MRL Eye Dataset sebelum *data leakage* dikendalikan?
+2. Seberapa besar perbedaan kinerja klasifikasi MobileNetV2 saat *data leakage* dikendalikan dengan skema *subject-independent split*?
+3. Apakah strategi mitigasi standar dengan kompleksitas rendah, seperti penyeimbangan distribusi sampel (balanced sampling) dan augmentasi data terarah (targeted augmentation), mampu mengurangi perbedaan kinerja antara kedua skema?
 
 1.3 Tujuan Penelitian
 
 Berdasarkan rumusan masalah yang telah diidentifikasi, tujuan penelitian ini adalah sebagai berikut:
-1. Membandingkan akurasi klasifikasi kondisi mata antara skema *random image-level split* dan skema *subject-independent split*.
-2. Menganalisis perbedaan kinerja klasifikasi menurut jenis kelamin, penggunaan kacamata, tingkat pantulan cahaya, kondisi pencahayaan, dan jenis sensor setelah *data leakage* dikendalikan.
-3. Mengevaluasi kemampuan penyeimbangan distribusi sampel (*balanced sampling*) dan augmentasi data terarah (*targeted augmentation*), secara terpisah maupun kombinasi, dalam mengurangi penurunan akurasi antara kedua skema pembagian data serta kesenjangan kinerja antarkelompok.
+1. Menilai kinerja klasifikasi MobileNetV2 dalam mengklasifikasikan kondisi mata terbuka dan tertutup pada MRL Eye Dataset menggunakan skema *random image-level split*.
+2. Membandingkan kinerja klasifikasi MobileNetV2 antara skema *random image-level split* dan skema *subject-independent split*.
+3. Mengevaluasi kemampuan *balanced sampling* dan *targeted augmentation*, secara terpisah maupun kombinasi, dalam mengurangi perbedaan kinerja antara kedua skema pembagian data.
 
 1.4 Batasan Masalah
 
 Batasan masalah yang perlu diperhatikan dalam penelitian ini adalah sebagai berikut:
 1. Penelitian dibatasi pada klasifikasi kondisi mata terbuka dan tertutup menggunakan citra inframerah dalam MRL Eye Dataset.
-2. Penelitian membandingkan kinerja model pada skema *random image-level split* dan *subject-independent split*.
-3. Analisis perbedaan kinerja dibatasi pada jenis kelamin, penggunaan kacamata, kondisi pencahayaan, dan jenis sensor.
-4. Eksperimen menggunakan model *pretrained* MobileNetV2 pada seluruh skenario dan diimplementasikan dengan Python dengan *framework* PyTorch.
+2. Penelitian mengukur kinerja model pada skema *random image-level split* dan membandingkannya dengan skema *subject-independent split*.
+3. Penelitian mengevaluasi *balanced sampling* dan *targeted augmentation* secara terpisah maupun kombinasi untuk mengurangi perbedaan kinerja antara kedua skema. Analisis perbedaan kinerja berdasarkan atribut subjek atau kondisi akuisisi tidak dilakukan.
+4. Eksperimen menggunakan model *pretrained* MobileNetV2 pada seluruh skenario dan diimplementasikan dengan bahasa pemrograman Python serta *framework* PyTorch.
 
 BAB II
 TINJAUAN PUSTAKA
@@ -59,11 +59,11 @@ Lorem ipsum dolor sit amet..
 
 Penelitian ini menggunakan MRL Eye Dataset yang dikembangkan oleh Machine Recognition Laboratory, VŠB – Technical University of Ostrava, Republik Ceko [8]. Dataset ini memuat citra mata untuk penelitian deteksi mata, estimasi arah pandang, dan analisis frekuensi kedipan, termasuk dalam kajian perilaku pengemudi. Citra diakuisisi menggunakan kamera inframerah (*near-infrared*) dalam kondisi nyata, sehingga mencakup variasi lingkungan akuisisi.
 
-Dataset ini terdiri atas 84.898 citra mata dari 37 subjek (33 laki-laki dan 4 perempuan). Anotasi pada nama file mencakup delapan atribut: identitas subjek, nomor citra, jenis kelamin, penggunaan kacamata, kondisi mata, tingkat pantulan cahaya, kondisi pencahayaan, dan jenis sensor. Kondisi mata dibagi menjadi dua kelas, yaitu mata terbuka (*open*) dan mata tertutup (*closed*). Kedua kelas tersebut menjadi label klasifikasi kondisi mata dalam penelitian ini, yang digunakan sebagai salah satu indikator untuk mendeteksi kantuk. **Gambar 3.2** memperlihatkan distribusi citra pada kedua kelas tersebut.
+Dataset ini terdiri atas 84.898 citra mata dari 37 subjek. Anotasi pada nama file mencakup delapan atribut: identitas subjek, nomor citra, jenis kelamin, penggunaan kacamata, kondisi mata, tingkat pantulan cahaya, kondisi pencahayaan, dan jenis sensor. Dalam penelitian ini, identitas subjek digunakan untuk membentuk skema *subject-independent split*, sedangkan atribut lainnya tidak dianalisis sebagai kelompok pembanding. Kondisi mata dibagi menjadi dua kelas, yaitu mata terbuka (*open*) dan mata tertutup (*closed*). Kedua kelas tersebut menjadi label klasifikasi kondisi mata dalam penelitian ini, yang digunakan sebagai salah satu indikator untuk mendeteksi kantuk. **Gambar 3.2** memperlihatkan distribusi citra pada kedua kelas tersebut.
 
-Berdasarkan eksplorasi data, terdapat 42.952 citra mata terbuka (50,6%) dan 41.946 citra mata tertutup (49,4%), sehingga distribusi kedua kelas relatif seimbang. Sebanyak 63.173 citra (74,4%) berasal dari subjek laki-laki dan 21.725 citra (25,6%) dari subjek perempuan. Sebanyak 60.897 citra (71,7%) diambil tanpa kacamata dan 24.001 citra (28,3%) dengan kacamata. Untuk kondisi pencahayaan, 53.630 citra (63,2%) diperoleh dalam pencahayaan buruk dan 31.268 citra (36,8%) dalam pencahayaan baik. Variasi pada atribut tersebut memungkinkan perbandingan kinerja antarkelompok, tetapi tidak dengan sendirinya membuktikan ketahanan model terhadap perbedaan kondisi akuisisi. **Gambar 3.3** menampilkan contoh mata terbuka dan tertutup dari subjek laki-laki dan perempuan, dengan dan tanpa kacamata. Contoh tersebut menunjukkan variasi visual yang perlu diperhitungkan saat mengevaluasi kinerja klasifikasi antarkelompok.
+Berdasarkan eksplorasi data, terdapat 42.952 citra mata terbuka (50,6%) dan 41.946 citra mata tertutup (49,4%), sehingga distribusi kedua kelas relatif seimbang. **Gambar 3.3** menampilkan contoh citra mata terbuka dan tertutup dari dataset.
 
-Dataset ini mencakup tiga jenis sensor dengan resolusi berbeda: Intel RealSense SR300 beresolusi 640×480 piksel (70.142 citra; 82,6%), IDS Imaging beresolusi 1280×1024 piksel (11.992 citra; 14,1%), dan Aptina Imaging beresolusi 752×480 piksel (2.764 citra; 3,3%). Distribusi citra yang didominasi oleh sensor Intel RealSense SR300 perlu diperhitungkan saat membandingkan kinerja antarsensor; keberadaan tiga sensor saja belum menunjukkan kemampuan generalisasi pada perangkat keras lain. Jumlah citra per subjek berkisar antara 382 dan 10.257, dengan rata-rata 2.295 citra per subjek. Ketimpangan jumlah sampel antar-subjek ini perlu dipertimbangkan saat membagi data latih dan data uji, terutama untuk memastikan citra dari subjek yang sama tidak tersebar pada kedua bagian.
+Jumlah citra per subjek berkisar antara 382 dan 10.257, dengan rata-rata 2.295 citra per subjek. Ketimpangan jumlah sampel antar-subjek ini perlu dipertimbangkan saat membagi data latih dan data uji, terutama untuk memastikan citra dari subjek yang sama tidak tersebar pada kedua bagian.
 
 DAFTAR PUSTAKA
 
