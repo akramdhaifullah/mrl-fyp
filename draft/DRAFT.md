@@ -13,7 +13,7 @@ Dixith et al. (2025) memperkenalkan pendekatan hibrida yang menggabungkan CNN kh
 
 Walaupun demikian, hasil penelitian tersebut diraih menggunakan skema *random image-level split* sehingga citra dari subjek yang sama dapat tersebar di data latih dan data uji. Fenomena ini, yang dikenal sebagai *data leakage*, merupakan salah satu masalah metodologis yang dapat terjadi dalam klasifikasi berbasis CNN. Citra dari subjek yang sama dapat memiliki karakteristik visual serupa, seperti pola iris, morfologi kelopak mata, warna kulit, serta ciri yang dipengaruhi proses akuisisi, misalnya sudut kamera dan pencahayaan. Ciri-ciri tersebut dapat membuat model CNN mengenali ciri spesifik subjek alih-alih mempelajari representasi yang dapat membedakan kondisi mata terbuka dan tertutup pada subjek yang belum pernah ditemui, sehingga dapat mengurangi independensi data uji, membuat estimasi kinerja terlalu optimistis, dan membatasi kemampuan model untuk menggeneralisasi ke subjek baru [7].
 
-Pemisahan data berdasarkan subjek (*subject-independent data splitting*) memastikan seluruh citra dari setiap individu hanya ditempatkan pada satu kelompok data (data latih atau data uji) dan memungkinkan evaluasi kemampuan generalisasi model yang lebih andal.
+Skema pemisahan data berdasarkan subjek (*subject-independent split*) menempatkan seluruh citra dari setiap individu hanya pada satu bagian (data latih atau data uji), sehingga mencegah kebocoran antar-subjek dan memungkinkan evaluasi kemampuan generalisasi model yang lebih andal. Oleh karena itu, penelitian ini membandingkan kinerja klasifikasi MobileNetV2 pada skema tersebut dengan skema *random image-level split* untuk menilai dampak pembagian data terhadap hasil klasifikasi.
 
 1.2 Rumusan Masalah
 
