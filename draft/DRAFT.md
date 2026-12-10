@@ -56,6 +56,10 @@ Perkembangan deep learning, khususnya Convolutional Neural Network (CNN), membaw
 
 Penggunaan teknik transfer learning semakin memperkuat efektivitas CNN dalam deteksi kantuk. Melalui transfer learning, model yang telah dilatih pada dataset berskala besar seperti ImageNet dapat diadaptasi untuk tugas klasifikasi kantuk, sehingga mempercepat proses pelatihan dan meningkatkan akurasi meskipun dengan jumlah data pelatihan yang terbatas [13].
 
+2.2.3 Klasifikasi Kondisi Mata dengan CNN
+
+Penggunaan CNN dalam klasifikasi kondisi mata dengan transfer learning menunjukkan efektivitas yang tinggi. Model yang telah dilatih pada dataset ImageNet dapat diadaptasi untuk mendeteksi kondisi mata pengemudi dengan akurasi tinggi, meskipun dengan jumlah data pelatihan yang terbatas [13].
+
 2.3 MobileNetV2
 
 MobileNetV2 dipilih sebagai model dasar untuk penelitian ini karena arsitekturnya yang ringan dan dirancang untuk aplikasi computer vision pada perangkat dengan sumber daya komputasi terbatas. Arsitektur ini dikembangkan oleh Sandler et al. sebagai penyempurnaan dari MobileNet generasi pertama yang diperkenalkan oleh Howard et al. [19]. MobileNet generasi pertama memperkenalkan konsep depthwise separable convolution, yaitu teknik dekomposisi operasi konvolusi standar menjadi dua tahap terpisah: depthwise convolution yang melakukan pemfilteran spasial pada setiap kanal input secara independen, dan pointwise convolution berupa konvolusi 1×1 yang menggabungkan keluaran antar kanal [19]. Teknik ini mengurangi jumlah parameter dan operasi komputasi secara drastis dibandingkan konvolusi konvensional.
