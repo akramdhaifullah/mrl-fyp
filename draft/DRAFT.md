@@ -46,27 +46,43 @@ TINJAUAN PUSTAKA
 
 Berbagai penelitian sebelumnya mengenai klasifikasi kondisi mata manusia pada MRL Eye Dataset telah dilakukan dengan metode yang berbeda-beda. Tabel berikut menjelaskan ringkasan dari penelitian-penelitian tersebut yang digunakan sebagai referensi dalam penelitian ini.
 
-2.2 Convolutional Neural Network (CNN) untuk Citra Mata
+2.2 Convolutional Neural Network (CNN) untuk Klasifikasi Kondisi Mata
 
 2.2.1 Konsep Dasar Arsitektur CNN
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Perkembangan deep learning, khususnya Convolutional Neural Network (CNN), membawa perubahan signifikan dalam pendekatan deteksi kantuk. CNN memiliki kemampuan untuk mengekstraksi fitur spasial dari citra wajah secara otomatis tanpa memerlukan rekayasa fitur manual (hand-crafted features), sehingga dapat mengenali pola visual yang lebih kompleks [9]. Majeed et al. mengembangkan model CNN mendalam (deep CNN) untuk mendeteksi kantuk berdasarkan kondisi mata dan mulut pengemudi, dengan hasil evaluasi menunjukkan performa klasifikasi yang tinggi pada dataset citra wajah pengemudi [9]. Pendekatan serupa juga dikembangkan oleh Venkateswarlu dan Ch yang merancang arsitektur ringan bernama DrowsyDetectNet, sebuah model CNN yang dioptimalkan untuk pelatihan dengan data terbatas namun tetap mampu mencapai akurasi tinggi pada klasifikasi kondisi kantuk [13].
 
 2.2.2 Transfer Learning
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Penggunaan teknik transfer learning semakin memperkuat efektivitas CNN dalam deteksi kantuk. Melalui transfer learning, model yang telah dilatih pada dataset berskala besar seperti ImageNet dapat diadaptasi untuk tugas klasifikasi kantuk, sehingga mempercepat proses pelatihan dan meningkatkan akurasi meskipun dengan jumlah data pelatihan yang terbatas [13].
 
 2.3 MobileNetV2
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+MobileNetV2 dipilih sebagai model dasar untuk penelitian ini karena arsitekturnya yang ringan dan dirancang untuk aplikasi computer vision pada perangkat dengan sumber daya komputasi terbatas. Arsitektur ini dikembangkan oleh Sandler et al. sebagai penyempurnaan dari MobileNet generasi pertama yang diperkenalkan oleh Howard et al. [19]. MobileNet generasi pertama memperkenalkan konsep depthwise separable convolution, yaitu teknik dekomposisi operasi konvolusi standar menjadi dua tahap terpisah: depthwise convolution yang melakukan pemfilteran spasial pada setiap kanal input secara independen, dan pointwise convolution berupa konvolusi 1×1 yang menggabungkan keluaran antar kanal [19]. Teknik ini mengurangi jumlah parameter dan operasi komputasi secara drastis dibandingkan konvolusi konvensional.
+
+MobileNetV2 memperkenalkan dua inovasi arsitektural utama yang membedakannya dari pendahulunya, yaitu inverted residual block dan linear bottleneck [14]. Pada blok residual konvensional seperti yang digunakan dalam arsitektur ResNet, struktur yang diterapkan mengikuti pola wide-narrow-wide, di mana data dikompresi terlebih dahulu kemudian diekspansi kembali. MobileNetV2 membalik pola tersebut menjadi narrow-wide-narrow: lapisan input berdimensi rendah (bottleneck) diekspansi ke dimensi yang lebih tinggi menggunakan konvolusi 1×1 untuk menangkap fitur yang lebih kaya, kemudian dilakukan pemfilteran spasial melalui depthwise convolution, dan akhirnya diproyeksikan kembali ke representasi berdimensi rendah [14]. Koneksi shortcut ditempatkan langsung antara lapisan bottleneck berdimensi rendah, sehingga mengurangi kebutuhan memori selama proses inferensi secara signifikan [14].
+
+Inovasi kedua, yaitu linear bottleneck, menghilangkan fungsi aktivasi non-linear (ReLU) pada lapisan bottleneck berdimensi rendah. Sandler et al. menunjukkan bahwa penerapan aktivasi non-linear pada ruang berdimensi rendah menyebabkan kehilangan informasi karena ReLU dapat menghancurkan manifold data [14]. Dengan mempertahankan lapisan bottleneck dalam bentuk linear, kapasitas representasi model tetap terjaga meskipun dimensi fitur dikompres. Kombinasi kedua teknik ini menghasilkan arsitektur dengan sekitar 3,4 juta parameter dan memerlukan hanya 300 juta operasi Multiply-Adds untuk resolusi input 224×224, menjadikannya jauh lebih efisien dibandingkan arsitektur seperti VGG16 yang memiliki lebih dari 138 juta parameter [14].
+
+Selain efisiensi arsitektural, MobileNetV2 menyediakan width multiplier (α) dan resolution multiplier sebagai hiperparameter yang memungkinkan penyesuaian ukuran model sesuai kebutuhan perangkat keras [14]. Fleksibilitas ini memungkinkan pengembang untuk melakukan trade-off antara ukuran model, latensi inferensi, dan akurasi klasifikasi secara langsung. Gulzar menunjukkan bahwa MobileNetV2 yang dikombinasikan dengan deep transfer learning mampu mencapai akurasi klasifikasi yang kompetitif pada tugas pengenalan citra, dengan ukuran model dan kecepatan inferensi yang jauh lebih unggul dibandingkan arsitektur berat seperti VGG16 dan ResNet [20]. Keunggulan ini menjadikan MobileNetV2 sebagai *backbone* yang ideal untuk klasifikasi kondisi mata sebagai sistem deteksi kantuk secara real-time, di mana kecepatan pemrosesan frame per detik menjadi faktor kritis dalam memastikan respons sistem yang tepat waktu.
 
 2.4 MRL Eye Dataset
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Dataset yang digunakan dalam penelitian ini adalah MRL Eye Dataset yang dikembangkan oleh Machine Recognition Laboratory, VŠB – Technical University of Ostrava, Republik Ceko [8]. Dataset ini memuat citra mata untuk penelitian deteksi mata, estimasi arah pandang, dan analisis frekuensi kedipan, termasuk dalam kajian perilaku pengemudi. Citra diakuisisi menggunakan kamera inframerah (*near-infrared*) dalam kondisi nyata, sehingga mencakup variasi lingkungan akuisisi.
+
+Dataset ini terdiri atas 84.898 citra mata dari 37 subjek. Anotasi pada nama file mencakup delapan atribut: identitas subjek, nomor citra, jenis kelamin, penggunaan kacamata, kondisi mata, tingkat pantulan cahaya, kondisi pencahayaan, dan jenis sensor. Dalam penelitian ini, identitas subjek digunakan untuk membentuk skema *subject-independent split*, sedangkan atribut lainnya tidak dianalisis sebagai kelompok pembanding. Kondisi mata dibagi menjadi dua kelas, yaitu mata terbuka (*open*) dan mata tertutup (*closed*). Kedua kelas tersebut menjadi label klasifikasi kondisi mata dalam penelitian ini, yang digunakan sebagai salah satu indikator untuk mendeteksi kantuk. **Gambar 3.2** memperlihatkan distribusi citra pada kedua kelas tersebut.
+
+Berdasarkan eksplorasi data, terdapat 42.952 citra mata terbuka (50,6%) dan 41.946 citra mata tertutup (49,4%), sehingga distribusi kedua kelas relatif seimbang. **Gambar 3.3** menampilkan contoh citra mata terbuka dan tertutup dari dataset.
+
+Jumlah citra per subjek berkisar antara 382 dan 10.257, dengan rata-rata 2.295 citra per subjek. Ketimpangan jumlah sampel antar-subjek ini perlu dipertimbangkan saat membagi data latih dan data uji, terutama untuk memastikan citra dari subjek yang sama tidak tersebar pada kedua bagian.
 
 2.5 Pembagian Data dan Kebocoran Antar-Subjek
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Skema pembagian data menentukan unit yang ditempatkan ke dalam data latih dan data uji. Pada *random image-level split*, citra dibagi secara acak sebagai sampel individual. Jika satu subjek memiliki beberapa citra, citra dari subjek yang sama dapat masuk ke kedua bagian. Akibatnya, data latih dan data uji tidak sepenuhnya independen karena keduanya dapat memiliki ciri visual khusus subjek yang sama. Model berpotensi memanfaatkan kemiripan tersebut, sehingga kinerja pada data uji dapat memberikan perkiraan yang terlalu optimistis terhadap kemampuannya mengenali subjek baru. Risiko bahwa karakteristik subjek dan strategi pembagian data memengaruhi evaluasi juga dibahas dalam penelitian kebocoran data pada analisis citra longitudinal [7].
+
+Sebaliknya, pada *subject-independent split*, subjek menjadi unit pembagian: seluruh citra dari satu subjek hanya ditempatkan pada data latih atau data uji. Dengan demikian, tidak ada subjek yang sama pada kedua bagian, sehingga evaluasi mengukur kinerja model pada subjek yang tidak dijumpai selama pelatihan. Skema ini relevan untuk menilai generalisasi ke individu baru, tetapi tidak dengan sendirinya menjamin kinerja yang baik atau menghilangkan semua kemungkinan kebocoran data.
+
+Dalam penelitian ini, kinerja MobileNetV2 pada *random image-level split* dibandingkan dengan kinerjanya pada *subject-independent split* untuk mengamati dampak unit pembagian data terhadap hasil klasifikasi. Agar perbandingan berfokus pada skema pembagian, pengaturan eksperimen selain skema tersebut perlu dijaga tetap sama; rincian pembagian dan pengaturan pelatihan dijelaskan pada Bab III.
 
 BAB III
 METODOLOGI PENELITIAN
@@ -77,13 +93,7 @@ Lorem ipsum dolor sit amet..
 
 3.2 Dataset
 
-Penelitian ini menggunakan MRL Eye Dataset yang dikembangkan oleh Machine Recognition Laboratory, VŠB – Technical University of Ostrava, Republik Ceko [8]. Dataset ini memuat citra mata untuk penelitian deteksi mata, estimasi arah pandang, dan analisis frekuensi kedipan, termasuk dalam kajian perilaku pengemudi. Citra diakuisisi menggunakan kamera inframerah (*near-infrared*) dalam kondisi nyata, sehingga mencakup variasi lingkungan akuisisi.
-
-Dataset ini terdiri atas 84.898 citra mata dari 37 subjek. Anotasi pada nama file mencakup delapan atribut: identitas subjek, nomor citra, jenis kelamin, penggunaan kacamata, kondisi mata, tingkat pantulan cahaya, kondisi pencahayaan, dan jenis sensor. Dalam penelitian ini, identitas subjek digunakan untuk membentuk skema *subject-independent split*, sedangkan atribut lainnya tidak dianalisis sebagai kelompok pembanding. Kondisi mata dibagi menjadi dua kelas, yaitu mata terbuka (*open*) dan mata tertutup (*closed*). Kedua kelas tersebut menjadi label klasifikasi kondisi mata dalam penelitian ini, yang digunakan sebagai salah satu indikator untuk mendeteksi kantuk. **Gambar 3.2** memperlihatkan distribusi citra pada kedua kelas tersebut.
-
-Berdasarkan eksplorasi data, terdapat 42.952 citra mata terbuka (50,6%) dan 41.946 citra mata tertutup (49,4%), sehingga distribusi kedua kelas relatif seimbang. **Gambar 3.3** menampilkan contoh citra mata terbuka dan tertutup dari dataset.
-
-Jumlah citra per subjek berkisar antara 382 dan 10.257, dengan rata-rata 2.295 citra per subjek. Ketimpangan jumlah sampel antar-subjek ini perlu dipertimbangkan saat membagi data latih dan data uji, terutama untuk memastikan citra dari subjek yang sama tidak tersebar pada kedua bagian.
+Lorem ipsum
 
 DAFTAR PUSTAKA
 
@@ -95,3 +105,8 @@ DAFTAR PUSTAKA
 [6]	G. Ersoy, M. A. Tatar, E. Tonbul, and S. Kırbız, “Improving Driver Drowsiness Detection via Personalized EAR/MAR Thresholds and CNN-Based Classification,” 2026. [Online]. Available: https://arxiv.org/abs/2604.22479.
 [7]	D. J. Rumala, “How You Split Matters: Data Leakage and Subject Characteristics Studies in Longitudinal Brain MRI Analysis,” in Clinical Image-Based Procedures,  Fairness of AI in Medical Imaging, and Ethical and Philosophical Issues in Medical Imaging, S. Wesarg, E. Puyol Antón, J. S. H. Baxter, M. Erdt, K. Drechsler, C. Oyarzun Laura, M. Freiman, Y. Chen, I. Rekik, R. Eagleson, A. Feragen, A. P. King, V. Cheplygina, M. Ganz-Benjaminsen, E. Ferrante, B. Glocker, D. Moyer, and E. Petersen, Eds., Cham: Springer Nature Switzerland, 2023, pp. 235–245.
 [8]	R. Fusek, “Pupil Localization Using Geodesic Distance,” in Advances in Visual Computing, G. Bebis, R. Boyle, B. Parvin, D. Koracin, M. Turek, S. Ramalingam, K. Xu, S. Lin, B. Alsallakh, J. Yang, E. Cuervo, and J. Ventura, Eds., Cham: Springer International Publishing, 2018, pp. 433–444. doi: 10.1007/978-3-030-03801-4_38.
+[9] F. Majeed, U. Shafique, M. Safran, S. Alfarhood, and I. Ashraf, “Detection of Drowsiness among Drivers Using Novel Deep Convolutional Neural Network Model,” Sensors, vol. 23, no. 21, p. 8741, Oct. 2023, doi: 10.3390/s23218741.
+[13] M. Venkateswarlu and V. Rami Reddy Ch, “DrowsyDetectNet: Driver Drowsiness Detection Using Lightweight CNN With Limited Training Data,” IEEE Access, vol. 12, pp. 110476–110491, 2024, doi: 10.1109/ACCESS.2024.3440585.
+[14] M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, and L.-C. Chen, “MobileNetV2: Inverted Residuals and Linear Bottlenecks,” in 2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition, IEEE, Jun. 2018, pp. 4510–4520. doi: 10.1109/CVPR.2018.00474.
+[19] A. G. Howard et al., “MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications,” Apr. 2017.
+[20] Y. Gulzar, “Fruit Image Classification Model Based on MobileNetV2 with Deep Transfer Learning Technique,” Sustainability, vol. 15, no. 3, p. 1906, Jan. 2023, doi: 10.3390/su15031906.
