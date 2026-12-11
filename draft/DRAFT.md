@@ -50,7 +50,7 @@ Berbagai penelitian sebelumnya mengenai klasifikasi kondisi mata manusia pada MR
 
 2.2.1 Konsep Dasar Arsitektur CNN
 
-Perkembangan deep learning, khususnya Convolutional Neural Network (CNN), membawa perubahan signifikan dalam pendekatan deteksi kantuk. CNN memiliki kemampuan untuk mengekstraksi fitur spasial dari citra wajah secara otomatis tanpa memerlukan rekayasa fitur manual (hand-crafted features), sehingga dapat mengenali pola visual yang lebih kompleks [9]. Majeed et al. mengembangkan model CNN mendalam (deep CNN) untuk mendeteksi kantuk berdasarkan kondisi mata dan mulut pengemudi, dengan hasil evaluasi menunjukkan performa klasifikasi yang tinggi pada dataset citra wajah pengemudi [9]. Pendekatan serupa juga dikembangkan oleh Venkateswarlu dan Ch yang merancang arsitektur ringan bernama DrowsyDetectNet, sebuah model CNN yang dioptimalkan untuk pelatihan dengan data terbatas namun tetap mampu mencapai akurasi tinggi pada klasifikasi kondisi kantuk [13].
+Convolutional Neural Network (CNN) merupakan jenis jaringan saraf yang menggunakan operasi konvolusi pada satu atau lebih lapisan untuk memproses data berpola kisi, seperti citra [21]. Lapisan konvolusi menerapkan filter terlatih pada citra atau keluaran lapisan sebelumnya untuk membentuk peta fitur; lapisan *pooling* dapat digunakan untuk merangkum respons di area lokal [21]. Melalui susunan lapisan, fitur visual dipelajari secara bertahap: lapisan awal dapat merespons pola seperti tepi dan sudut, sedangkan lapisan yang lebih dalam dapat menangkap pola yang lebih kompleks [21]. Fitur dari lapisan konvolusi kemudian diteruskan ke lapisan klasifikasi untuk menghasilkan skor atau probabilitas bagi kelas target [21]. Dalam penelitian ini, kelas target tersebut adalah kondisi mata terbuka dan tertutup.
 
 2.2.2 Transfer Learning
 
@@ -114,3 +114,4 @@ DAFTAR PUSTAKA
 [14] M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, and L.-C. Chen, “MobileNetV2: Inverted Residuals and Linear Bottlenecks,” in 2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition, IEEE, Jun. 2018, pp. 4510–4520. doi: 10.1109/CVPR.2018.00474.
 [19] A. G. Howard et al., “MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications,” Apr. 2017.
 [20] Y. Gulzar, “Fruit Image Classification Model Based on MobileNetV2 with Deep Transfer Learning Technique,” Sustainability, vol. 15, no. 3, p. 1906, Jan. 2023, doi: 10.3390/su15031906.
+[21] M. D. Zeiler and R. Fergus, “Visualizing and Understanding Convolutional Networks,” arXiv:1311.2901, 2013. [Online]. Available: https://arxiv.org/abs/1311.2901.
