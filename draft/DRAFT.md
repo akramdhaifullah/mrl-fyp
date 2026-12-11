@@ -50,7 +50,7 @@ Berbagai penelitian sebelumnya mengenai klasifikasi kondisi mata manusia pada MR
 
 2.2.1 Konsep Dasar Arsitektur CNN
 
-Convolutional Neural Network (CNN) merupakan jenis jaringan saraf yang menggunakan operasi konvolusi pada satu atau lebih lapisan untuk memproses data berpola kisi, seperti citra [21]. Lapisan konvolusi menerapkan filter terlatih pada citra atau keluaran lapisan sebelumnya untuk membentuk peta fitur; lapisan *pooling* dapat digunakan untuk merangkum respons di area lokal [21]. Melalui susunan lapisan, fitur visual dipelajari secara bertahap: lapisan awal dapat merespons pola seperti tepi dan sudut, sedangkan lapisan yang lebih dalam dapat menangkap pola yang lebih kompleks [21]. Fitur dari lapisan konvolusi kemudian diteruskan ke lapisan klasifikasi untuk menghasilkan skor atau probabilitas bagi kelas target [21]. Dalam penelitian ini, kelas target tersebut adalah kondisi mata terbuka dan tertutup.
+Convolutional Neural Network (CNN) merupakan jenis jaringan saraf yang menggunakan operasi konvolusi pada satu atau lebih lapisan untuk memproses data berpola kisi, seperti citra [8], [9]. Melalui susunan lapisan konvolusi yang hierarkis, CNN mengekstraksi fitur spasial secara bertahap: lapisan awal dapat mengenali tepi dan sudut, sedangkan lapisan yang lebih dalam menggabungkan pola tersebut menjadi representasi yang lebih kompleks [9].
 
 2.2.2 Transfer Learning
 
@@ -58,7 +58,7 @@ Transfer learning adalah pendekatan yang memanfaatkan pengetahuan yang telah dip
 
 2.2.3 Klasifikasi Kondisi Mata dengan CNN
 
-Penggunaan CNN dalam klasifikasi kondisi mata dengan transfer learning menunjukkan efektivitas yang tinggi. Model yang telah dilatih pada dataset ImageNet dapat diadaptasi untuk mendeteksi kondisi mata pengemudi dengan akurasi tinggi, meskipun dengan jumlah data pelatihan yang terbatas [13].
+Lorem ipsum dolot sit amet.
 
 2.3 MobileNetV2
 
@@ -72,7 +72,7 @@ Selain efisiensi arsitektural, MobileNetV2 menyediakan width multiplier (α) dan
 
 2.4 MRL Eye Dataset
 
-Dataset yang digunakan dalam penelitian ini adalah MRL Eye Dataset yang dikembangkan oleh Machine Recognition Laboratory, VŠB – Technical University of Ostrava, Republik Ceko [8]. Dataset ini memuat citra mata untuk penelitian deteksi mata, estimasi arah pandang, dan analisis frekuensi kedipan, termasuk dalam kajian perilaku pengemudi. Citra diakuisisi menggunakan kamera inframerah (*near-infrared*) dalam kondisi nyata, sehingga mencakup variasi lingkungan akuisisi.
+Dataset yang digunakan dalam penelitian ini adalah MRL Eye Dataset yang dikembangkan oleh Machine Recognition Laboratory, VŠB – Technical University of Ostrava, Republik Ceko [13]. Dataset ini memuat citra mata untuk penelitian deteksi mata, estimasi arah pandang, dan analisis frekuensi kedipan, termasuk dalam kajian perilaku pengemudi. Citra diakuisisi menggunakan kamera inframerah (*near-infrared*) dalam kondisi nyata, sehingga mencakup variasi lingkungan akuisisi.
 
 Dataset ini terdiri atas 84.898 citra mata dari 37 subjek. Anotasi pada nama file mencakup delapan atribut: identitas subjek, nomor citra, jenis kelamin, penggunaan kacamata, kondisi mata, tingkat pantulan cahaya, kondisi pencahayaan, dan jenis sensor. Dalam penelitian ini, identitas subjek digunakan untuk membentuk skema *subject-independent split*, sedangkan atribut lainnya tidak dianalisis sebagai kelompok pembanding. Kondisi mata dibagi menjadi dua kelas, yaitu mata terbuka (*open*) dan mata tertutup (*closed*). Kedua kelas tersebut menjadi label klasifikasi kondisi mata dalam penelitian ini, yang digunakan sebagai salah satu indikator untuk mendeteksi kantuk. **Gambar 3.2** memperlihatkan distribusi citra pada kedua kelas tersebut.
 
@@ -108,9 +108,9 @@ DAFTAR PUSTAKA
 [5]	S. Vidyanathan Dixith, S. Jadhav, Y. Kim, and N. Jayakumar, “Deep Learning-Based Drowsiness Detection System for Driver’s Safety,” IEEE Access, vol. 13, pp. 154080–154102, 2025, doi: 10.1109/ACCESS.2025.3604728.
 [6]	G. Ersoy, M. A. Tatar, E. Tonbul, and S. Kırbız, “Improving Driver Drowsiness Detection via Personalized EAR/MAR Thresholds and CNN-Based Classification,” 2026. [Online]. Available: https://arxiv.org/abs/2604.22479.
 [7]	D. J. Rumala, “How You Split Matters: Data Leakage and Subject Characteristics Studies in Longitudinal Brain MRI Analysis,” in Clinical Image-Based Procedures,  Fairness of AI in Medical Imaging, and Ethical and Philosophical Issues in Medical Imaging, S. Wesarg, E. Puyol Antón, J. S. H. Baxter, M. Erdt, K. Drechsler, C. Oyarzun Laura, M. Freiman, Y. Chen, I. Rekik, R. Eagleson, A. Feragen, A. P. King, V. Cheplygina, M. Ganz-Benjaminsen, E. Ferrante, B. Glocker, D. Moyer, and E. Petersen, Eds., Cham: Springer Nature Switzerland, 2023, pp. 235–245.
-[8]	R. Fusek, “Pupil Localization Using Geodesic Distance,” in Advances in Visual Computing, G. Bebis, R. Boyle, B. Parvin, D. Koracin, M. Turek, S. Ramalingam, K. Xu, S. Lin, B. Alsallakh, J. Yang, E. Cuervo, and J. Ventura, Eds., Cham: Springer International Publishing, 2018, pp. 433–444. doi: 10.1007/978-3-030-03801-4_38.
-[9] F. Majeed, U. Shafique, M. Safran, S. Alfarhood, and I. Ashraf, “Detection of Drowsiness among Drivers Using Novel Deep Convolutional Neural Network Model,” Sensors, vol. 23, no. 21, p. 8741, Oct. 2023, doi: 10.3390/s23218741.
-[13] M. Venkateswarlu and V. Rami Reddy Ch, “DrowsyDetectNet: Driver Drowsiness Detection Using Lightweight CNN With Limited Training Data,” IEEE Access, vol. 12, pp. 110476–110491, 2024, doi: 10.1109/ACCESS.2024.3440585.
+[8]	M. D. Zeiler and R. Fergus, “Visualizing and Understanding Convolutional Networks,” 2013. [Online]. Available: https://arxiv.org/abs/1311.2901
+[9]	M. Krichen, “Convolutional Neural Networks: A Survey,” Computers, vol. 12, no. 8, p. 151, Jul. 2023, doi: 10.3390/computers12080151.
+[13]	R. Fusek, “Pupil Localization Using Geodesic Distance,” in Advances in Visual Computing, G. Bebis, R. Boyle, B. Parvin, D. Koracin, M. Turek, S. Ramalingam, K. Xu, S. Lin, B. Alsallakh, J. Yang, E. Cuervo, and J. Ventura, Eds., Cham: Springer International Publishing, 2018, pp. 433–444. doi: 10.1007/978-3-030-03801-4_38.
 [14] M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, and L.-C. Chen, “MobileNetV2: Inverted Residuals and Linear Bottlenecks,” in 2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition, IEEE, Jun. 2018, pp. 4510–4520. doi: 10.1109/CVPR.2018.00474.
 [19] A. G. Howard et al., “MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications,” Apr. 2017.
 [20] Y. Gulzar, “Fruit Image Classification Model Based on MobileNetV2 with Deep Transfer Learning Technique,” Sustainability, vol. 15, no. 3, p. 1906, Jan. 2023, doi: 10.3390/su15031906.
