@@ -42,13 +42,9 @@ Batasan masalah yang perlu diperhatikan dalam penelitian ini adalah sebagai beri
 BAB II
 TINJAUAN PUSTAKA
 
-2.1 Studi Literatur
+2.1 Convolutional Neural Network (CNN) untuk Klasifikasi Kondisi Mata
 
-Berbagai penelitian sebelumnya mengenai klasifikasi kondisi mata manusia pada MRL Eye Dataset telah dilakukan dengan metode yang berbeda-beda. Tabel berikut menjelaskan ringkasan dari penelitian-penelitian tersebut yang digunakan sebagai referensi dalam penelitian ini.
-
-2.2 Convolutional Neural Network (CNN) untuk Klasifikasi Kondisi Mata
-
-2.2.1 Konsep Dasar Arsitektur CNN
+2.1.1 Konsep Dasar Arsitektur CNN
 
 Convolutional Neural Network (CNN) merupakan jenis jaringan saraf (*neural network*) yang telah menunjukkan kinerja yang kuat dalam memproses data berpola grid, seperti citra [8], [9]. CNN unggul dalam kemampuannya mengekstraksi fitur dan pola visual dari citra serta mempelajari representasi fitur secara hierarkis melalui arsitektur berlapis yang menerapkan operasi konvolusi menggunakan filter yang dapat dipelajari (*learnable filters*), sehingga mampu mengidentifikasi fitur secara bertahap pada berbagai tingkat abstraksi [8], [10]. CNN memproses citra melalui rangkaian lapisan yang mengekstraksi fitur dan meneruskannya ke tahap klasifikasi. Lapisan-lapisan CNN terdiri dari lapisan input, lapisan konvolusi dan pooling yang berselang-seling, satu atau lebih lapisan *fully connected*, fungsi aktivasi, dan lapisan output di bagian akhir [9].
 
@@ -60,15 +56,11 @@ Lapisan pooling digunakan untuk mengurangi dimensi spasial dari sekumpulan peta 
 
 Lapisan *fully connected* merupakan lapisan tahap akhir jaringan saraf. Lapisan ini menghubungkan setiap neuron pada lapisan sebelumnya dengan setiap neuron pada lapisan saat ini, sehingga mengintegrasikan fitur-fitur yang telah dipelajari oleh lapisan sebelumnya untuk menghasilkan prediksi atau klasifikasi akhir [8], [9], [10].
 
-2.2.2 Transfer Learning
+2.1.2 Transfer Learning
 
 Lorem ipsum dolot sit amet.
 
-2.2.3 Klasifikasi Kondisi Mata dengan CNN
-
-Lorem ipsum dolot sit amet.
-
-2.3 MobileNetV2
+2.2 MobileNetV2
 
 MobileNetV2 dipilih sebagai model dasar untuk penelitian ini karena arsitekturnya yang ringan dan dirancang untuk aplikasi computer vision pada perangkat dengan sumber daya komputasi terbatas. Arsitektur ini dikembangkan oleh Sandler et al. sebagai penyempurnaan dari MobileNet generasi pertama yang diperkenalkan oleh Howard et al. [12]. MobileNet generasi pertama memperkenalkan konsep depthwise separable convolution, yaitu teknik dekomposisi operasi konvolusi standar menjadi dua tahap terpisah: depthwise convolution yang melakukan pemfilteran spasial pada setiap kanal input secara independen, dan pointwise convolution berupa konvolusi 1×1 yang menggabungkan keluaran antar kanal [12]. Teknik ini mengurangi jumlah parameter dan operasi komputasi secara drastis dibandingkan konvolusi konvensional.
 
@@ -78,7 +70,7 @@ Inovasi kedua, yaitu linear bottleneck, menghilangkan fungsi aktivasi non-linear
 
 Selain efisiensi arsitektural, MobileNetV2 menyediakan width multiplier (α) dan resolution multiplier sebagai hiperparameter yang memungkinkan penyesuaian ukuran model sesuai kebutuhan perangkat keras [13]. Fleksibilitas ini memungkinkan pengembang untuk melakukan trade-off antara ukuran model, latensi inferensi, dan akurasi klasifikasi secara langsung. Gulzar menunjukkan bahwa MobileNetV2 yang dikombinasikan dengan deep transfer learning mampu mencapai akurasi klasifikasi yang kompetitif pada tugas pengenalan citra, dengan ukuran model dan kecepatan inferensi yang jauh lebih unggul dibandingkan arsitektur berat seperti VGG16 dan ResNet [14]. Keunggulan ini menjadikan MobileNetV2 sebagai *backbone* yang ideal untuk klasifikasi kondisi mata sebagai sistem deteksi kantuk secara real-time, di mana kecepatan pemrosesan frame per detik menjadi faktor kritis dalam memastikan respons sistem yang tepat waktu.
 
-2.4 MRL Eye Dataset
+2.3 MRL Eye Dataset
 
 Dataset yang digunakan dalam penelitian ini adalah MRL Eye Dataset yang dikembangkan oleh Machine Recognition Laboratory, VŠB – Technical University of Ostrava, Republik Ceko [15]. Dataset ini memuat citra mata untuk penelitian deteksi mata, estimasi arah pandang, dan analisis frekuensi kedipan, termasuk dalam kajian perilaku pengemudi. Citra diakuisisi menggunakan kamera inframerah (*near-infrared*) dalam kondisi nyata, sehingga mencakup variasi lingkungan akuisisi.
 
@@ -87,6 +79,18 @@ Dataset ini terdiri atas 84.898 citra mata dari 37 subjek. Anotasi pada nama fil
 Berdasarkan eksplorasi data, terdapat 42.952 citra mata terbuka (50,6%) dan 41.946 citra mata tertutup (49,4%), sehingga distribusi kedua kelas relatif seimbang. **Gambar 3.3** menampilkan contoh citra mata terbuka dan tertutup dari dataset.
 
 Jumlah citra per subjek berkisar antara 382 dan 10.257, dengan rata-rata 2.295 citra per subjek. Ketimpangan jumlah sampel antar-subjek ini perlu dipertimbangkan saat membagi data latih dan data uji, terutama untuk memastikan citra dari subjek yang sama tidak tersebar pada kedua bagian.
+
+2.4 Studi Literatur
+
+Berbagai penelitian sebelumnya mengenai klasifikasi kondisi mata manusia pada MRL Eye Dataset telah dilakukan dengan metode yang berbeda-beda. Tabel berikut menjelaskan ringkasan dari penelitian-penelitian tersebut yang digunakan sebagai referensi dalam penelitian ini.
+
+| Penulis                                  | Judul                                                                                                  | Dataset                                                       | Metode                                          | Hasil                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------- |
+| Israt Jahan, et al. (2023)               | 4D: A Real-Time Driver Drowsiness Detector Using Deep Learning                                         | MRL Eye Dataset                                               | VGG16, VGG19, dan 4D-CNN yang dirancang khusus. | VGG16: 95.93%, VGG19: 95.03%, 4D-CNN: 97.53%. |
+| Osama F. Hassan, et al. (2025)           | Real-time driver drowsiness detection using transformer architectures: a novel deep learning approach  | MRL Eye Dataset, NTHU-DDD, dan CEW (Closed Eyes in the Wild). | Vision Transformer (ViT), Swin Transformer      | ViT: 99.15%, Swin Transformer: 99.03%.        |
+| Bey-Ee Belle Lim, et al. (2023)          | Drowsiness Detection System through Eye and Mouth Analysis                                             | MRL Eye Dataset, Yawn Dataset                                 | Ensembel 3 model CNN.                           | CNN Ensembel: 97.4%.                          |
+| Gokdeniz Ersoy, et al. (2026)            | Improving Driver Drowsiness Detection via Personalized EAR/MAR Thresholds and CNN-Based Classification | MRL Eye Dataset, Yawn Dataset, Custom Dataset                 | EAR/MAR/PERCLOS threshold, CNN.                 | Metode terbaik CNN: 99.10%.                   |
+| Sindhu Vidyanathan Dixith, et al. (2025) | Deep Learning-Based Drowsiness Detection System for Driver’s Safety                                    | Four-class Kaggle dataset, MRL Eye Dataset                    | CNN + SVM, Transfer learning                    | CNN + SVM: 99.7%, Transfer learning: 99.1%.   |
 
 2.5 Pembagian Data dan Kebocoran Antar-Subjek
 
